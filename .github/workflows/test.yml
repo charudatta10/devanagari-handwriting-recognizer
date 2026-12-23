@@ -1,0 +1,11 @@
+name: Test MATLAB functions
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  octave:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends octave
+      - run: octave --no-gui --quiet --eval "cd src; test_pipeline"

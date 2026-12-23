@@ -19,13 +19,22 @@ cd src
 simplegui_neww
 ```
 
-1. Select `original_hand_written_text.tif` from the current folder. The file picker passes only the filename to `imread`.
-2. Enter `0.3 0.2 0.1` for the original grayscale example and run the conversion.
-3. Try a threshold of `100`. Compare the binary result with the saved image above.
+1. Select `original_hand_written_text.tif`. The picker accepts files outside the project folder.
+2. Enter the three grayscale coefficients as space-separated numbers, for example 0.3 0.2 0.1, and click rgb2gray.
+3. Enter 100 and click threshold, then segment.
 
-## Where the archived workflow stops
+## Recognition and test data
 
-The [GUI](src/simplegui_neww.m) calls `i_segrecn`, while the supplied segmentation function is [i_segkar](src/i_segkar.m). Their compatibility needs checking. The recognition callback also loads `final_wght` and `final_desire` for the [perceptron](src/it_perceptron.m). Those files are absent from this checkout. Full recognition and the UTF-8 output file `new_file.txt` therefore require additional project files.
+[Segmentation](src/segment_glyphs.m) splits binary pages at blank rows and columns and samples each glyph on a 20 × 20 grid. Connected headlines can merge characters. This is a baseline, with no measured recognition accuracy.
+
+For recognition, supply two MATLAB files in src. The original training set is unavailable.
+
+- `final_wght.mat` contains `input`, one row of 400 column-major features per example.
+- `final_desire.mat` contains `desired_out`, one row per example with up to 16 binary digits per character, most significant bit first.
+
+Click recognition to write UTF-8 text to `new_file.txt`. Without training files the GUI stops after segmentation and explains which files are needed.
+
+From src run `test_pipeline` in MATLAB or GNU Octave. Synthetic masks test segmentation and two synthetic vectors test bit decoding. These fixtures do not measure handwriting accuracy.
 
 ## Related research
 

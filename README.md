@@ -1,6 +1,20 @@
 # Handwritten Devanagari recognition
 
-This 2015 undergraduate project explores how a handwritten page becomes a sequence of characters. The MATLAB GUI walks through image preprocessing, segmentation and perceptron classification. The repository includes intermediate images you can inspect without MATLAB.
+This 2015 undergraduate project explores how a handwritten page becomes a sequence of characters. The MATLAB GUI walks through image preprocessing, segmentation and perceptron classification. The original training files were unavailable. This edition ships a replacement classifier trained on 46 classes of handwritten Devanagari characters and digits.
+
+## Recognize a handwritten line
+
+In MATLAB or GNU Octave, start at the repository root.
+
+```matlab
+cd src
+read_page('digits.png','new_file.txt')
+test_pipeline
+```
+
+![Handwritten digits from the held-out split](src/digits.png)
+
+Expected UTF-8 output is **०१२३४५६७८९**. For your own scan, use dark glyphs on a light background and leave blank space between characters. An optional third argument sets the threshold from 0 to 255. The recognizer concatenates labels in reading order.
 
 ## Follow a page through preprocessing
 
@@ -23,18 +37,34 @@ simplegui_neww
 2. Enter the three grayscale coefficients as space-separated numbers, for example 0.3 0.2 0.1, and click rgb2gray.
 3. Enter 100 and click threshold, then segment.
 
-## Recognition and test data
+4. Click recognition to classify the segments and write UTF-8 text to new_file.txt.
 
-[Segmentation](src/segment_glyphs.m) splits binary pages at blank rows and columns and samples each glyph on a 20 × 20 grid. Connected headlines can merge characters. This is a baseline, with no measured recognition accuracy.
+## Replacement model and evaluation
 
-For recognition, supply two MATLAB files in src. The original training set is unavailable.
+The model uses a 20 × 20 binary mask per glyph and two hidden layers (384 and 192 units). The saved matrices run in MATLAB or GNU Octave without Python. [Class order](src/labels.txt) includes three conjuncts as complete strings. The original perceptron remains available separately.
 
-- `final_wght.mat` contains `input`, one row of 400 column-major features per example.
-- `final_desire.mat` contains `desired_out`, one row per example with up to 16 binary digits per character, most significant bit first.
+| Official UCI split | Result |
+| --- | --- |
+| Training | 78,200 samples |
+| Held-out characters including digits | 12,942 / 13,800 correct (93.78%) |
+| Digits within the test split | 2,949 / 3,000 correct (98.30%) |
 
-Click recognition to write UTF-8 text to `new_file.txt`. Without training files the GUI stops after segmentation and explains which files are needed.
+The scores are for the bundled parameters on isolated glyphs. Segmentation splits on blank rows and columns. Joined headlines, detached marks, arbitrary words and out-of-vocabulary characters can produce incorrect labels. The original project scan has no ground-truth transcription here.
 
-From src run `test_pipeline` in MATLAB or GNU Octave. The test processes the included TIFF through grayscale, filtering, thresholding and segmentation. Synthetic masks test segmentation and two synthetic vectors test bit decoding. These fixtures do not measure handwriting accuracy.
+## Regenerate the files
+
+Download the [UCI archive](https://archive.ics.uci.edu/static/public/389/devanagari+handwritten+character+dataset.zip) as dhcd.zip. From the repository root with Python 3.11 and uv installed, run
+
+```sh
+uv venv --python 3.11
+uv pip install numpy==2.4.6 scipy==1.17.1 pillow==13.0.0
+uv pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+uv run --no-project python train.py dhcd.zip
+```
+
+The script checks the archive digest, trains on Train only and evaluates the reloaded weights on Test. Numerical results may vary across machines. It overwrites src/final_wght.mat (training features plus network parameters), src/final_desire.mat (one-hot labels), labels.txt and digits.png. The digit strip uses the first sorted test image in each digit class.
+
+**Data attribution.** S. Acharya and P. Gyawali, [Devanagari Handwritten Character Dataset](https://doi.org/10.24432/C5XS53), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptations include binarization, cropping, resampling, label encoding and compositing the digit strip. The dataset license applies to the derived training data and example images separately from the code license.
 
 ## Related research
 

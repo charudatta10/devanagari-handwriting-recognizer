@@ -76,18 +76,9 @@ function callbackfn5(~,~)
    if isempty(b) || size(b,2) ~= 400
        errordlg('Segment a binary page first.'); return;
    end
-   if ~isfile('final_wght.mat') || ~isfile('final_desire.mat')
-       errordlg('Provide final_wght.mat and final_desire.mat in src. See README.'); return;
-   end
-   x=load('final_wght.mat');
-   w=load('final_desire.mat');
-
-   result=recognize_glyphs(b,x.input,w.desired_out);
+   result = classify_page(b,'new_file.txt');
    disp(result);
-   c=fopen('new_file.txt','w');
-   bytes = unicode2native(result, 'UTF-8');
-   fwrite(c, bytes, 'uint8');
-   fclose(c);
+   msgbox(result, 'Recognized text');
 end
 function callbackfn6(~,~)
 [a, folder] = uigetfile({'*.jpg;*.tif;*.png;*.gif','All Image Files';...

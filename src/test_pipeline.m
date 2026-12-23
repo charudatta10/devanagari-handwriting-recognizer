@@ -1,5 +1,17 @@
 function test_pipeline
 rng(42);
+output = [tempname '.txt'];
+text = read_page('digits.png',output);
+expected = '०१२३४५६७८९';
+assert(strcmp(text,expected),text);
+assert(strcmp(fileread(output),expected));
+delete(output);
+disp(['Recognized digits: ' text]);
+data = load('final_wght.mat','input');
+labels = load('final_desire.mat','desired_out');
+assert(isequal(size(data.input),[78200 400]));
+assert(isequal(size(labels.desired_out),[78200 46]));
+assert(all(sum(labels.desired_out,2)==1));
 scan = imread('original_hand_written_text.tif');
 gray = iconv(scan,0.3,0.2,0.1);
 assert(isequal(gray,iconv(gray,1,0,0)));

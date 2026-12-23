@@ -26,6 +26,9 @@ function callbackfn1(~,~)
  set(hsttext1,'string','rgb2gray');
   printstr=get(huitext,'string');
   factnum=sscanf(printstr,'%f');
+  if numel(factnum)~=3 || any(~isfinite(factnum))
+      errordlg('Enter three weights separated by spaces.'); return;
+  end
   b=iconv(b,factnum(1),factnum(2),factnum(3));
   figure;
   imshow(b)
@@ -36,7 +39,11 @@ function callbackfn2(~,~)
     set(hsttext1,'string','filter coef.');
  printstr=get(huitext,'string');
  factnum=sscanf(printstr,'%f');
-  b=imask(b,factnum);
+  width=sqrt(numel(factnum));
+  if ndims(b)~=2 || mod(width,2)~=1 || any(~isfinite(factnum))
+      errordlg('Use a grayscale image and an odd square of coefficients.'); return;
+  end
+  b=imask(b,reshape(factnum,width,width)');
   figure;
   imshow(b)
   title('filterd image')
@@ -45,6 +52,9 @@ function callbackfn3(~,~)
     set(hsttext1,'string','threshold level');
  printstr=get(huitext,'string');
  factnum=sscanf(printstr,'%f');
+  if ndims(b)~=2 || numel(factnum)~=1 || ~isfinite(factnum)
+      errordlg('Use a grayscale image and one numeric threshold.'); return;
+  end
   b=itresh(b,factnum);
   figure;
   imshow(b)
@@ -53,6 +63,10 @@ end
 function callbackfn4(~,~)
     set(hsttext1,'string','segment');
     set(huitext,'visible','off');
+    if ndims(b)~=2 || ~all(b(:)==0 | b(:)==1)
+        set(huitext,'visible','on');
+        errordlg('Apply thresholding first.'); return;
+    end
     b=segment_glyphs(b);
    disp('Segmentation complete');
 end

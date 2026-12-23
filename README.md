@@ -25,7 +25,7 @@ simplegui_neww
 
 ## Recognition and test data
 
-[Segmentation](src/segment_glyphs.m) splits binary pages at blank rows and columns and samples each glyph on a 20 � 20 grid. Connected headlines can merge characters. This is a baseline, with no measured recognition accuracy.
+[Segmentation](src/segment_glyphs.m) splits binary pages at blank rows and columns and samples each glyph on a 20 × 20 grid. Connected headlines can merge characters. This is a baseline, with no measured recognition accuracy.
 
 For recognition, supply two MATLAB files in src. The original training set is unavailable.
 
@@ -34,16 +34,16 @@ For recognition, supply two MATLAB files in src. The original training set is un
 
 Click recognition to write UTF-8 text to `new_file.txt`. Without training files the GUI stops after segmentation and explains which files are needed.
 
-From src run `test_pipeline` in MATLAB or GNU Octave. Synthetic masks test segmentation and two synthetic vectors test bit decoding. These fixtures do not measure handwriting accuracy.
+From src run `test_pipeline` in MATLAB or GNU Octave. The test processes the included TIFF through grayscale, filtering, thresholding and segmentation. Synthetic masks test segmentation and two synthetic vectors test bit decoding. These fixtures do not measure handwriting accuracy.
 
 ## Related research
 
-[Implementation of FPGA Based Pre-Processing Algorithms for Devnagri Script Recognition System](https://orcid.org/0000-0003-0055-4997/163576194) · IEEE ISVLSI. The paper covers hardware preprocessing. This repository contains the MATLAB workflow and a [Verilog adder](src/adder.v).
+[Implementation of FPGA Based Pre-Processing Algorithms for Devnagri Script Recognition System](https://orcid.org/0000-0003-0055-4997/163576194) Â· IEEE ISVLSI. The paper covers hardware preprocessing. This repository contains the MATLAB workflow and a [Verilog adder](src/adder.v).
 
 ## Contributors
 
 Charudatta Korde, Amey Naik, Karan Rane and Vibhav Khedekar
 
-[Contribution guidelines](Contribute) · [Contact](mailto:152109007c@gmail.com) · [MIT License](License)
+[Contribution guidelines](Contribute) Â· [Contact](mailto:152109007c@gmail.com) Â· [MIT License](License)
 
-Copyright © 2024 charudatta10
+Copyright Â© 2024 charudatta10

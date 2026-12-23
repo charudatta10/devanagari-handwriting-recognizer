@@ -1,39 +1,40 @@
-﻿# Handwritten Devnagari Script Recognition
+# Handwritten Devanagari recognition
 
-The **"hand_written_devnagari_script_recognition"** repository is an open-source project focused on recognizing handwritten **Devanagari script** characters. Devanagari is the script used for writing several Indian languages, including Hindi, Marathi, and Sanskrit. The project aims to build machine learning models that can accurately identify handwritten characters in Devanagari script. It provides pre-processed datasets, training scripts, and evaluation tools for researchers and developers interested in character recognition. Contributions from the community are welcome, and the repository serves as a valuable resource for advancing research in this field.
+This 2015 undergraduate project explores how a handwritten page becomes a sequence of characters. The MATLAB GUI walks through image preprocessing, segmentation and perceptron classification. The repository includes intermediate images you can inspect without MATLAB.
 
-## Prerequisites
-![Matlab](https://img.shields.io/badge/Matlab-100000?style=for-the-badge&logo=Matlab&logoColor=EA0606&labelColor=EA0A0A&color=EA0E0E)
+## Follow a page through preprocessing
 
-## How to use 
-1. Run matlab GUI file
-2. Select image file (from file selector menu)
-3. convert image file from RGB format to Grayscale format(0.3 0.2 0.1)
-4. perform thresholding(100)
-5. perform segmentation
-6. perform recognition
+| Original | Grayscale | Filtered | Binary |
+| --- | --- | --- | --- |
+| [Input scan](src/original_hand_written_text.tif) | [Intensity image](src/gray_scale_hand_written_text.tif) | [Filtered image](src/Filtered_hand_written_text.tif) | [Thresholded image](src/binary_hand_written_text.tif) |
 
-## Documentation
-[Docs](https://github.com/charudatta10/hand_written_devnagari_script_recognition/blob/master/README.md)
-[FAQs](https://github.com/charudatta10/hand_written_devnagari_script_recognition/blob/master/README.md)
+Download the TIFF files to compare how filtering and thresholding affect faint strokes and gaps between characters.
 
-## Contribution Guidelines
-[Contribution Guidelines](Contribute)
+## Start the MATLAB GUI
 
-| Charudatta Korde | Amey Naik | Karan Rane | Vibhav Khedekar |
-| -----            | -----     | -----      | -----           |
+From the project root, run the following in MATLAB.
 
+```matlab
+cd src
+simplegui_neww
+```
 
-## Acknowledgements
-A heartfelt thank you to all the contributors who have poured their time, expertise, and passion into the “hand_written_devnagari_script_recognition” project! Your dedication has been instrumental in advancing research and development in the field of handwritten Devanagari script recognition. Together, we’re making strides toward accurate character identification, benefiting users of various Indian languages. Keep up the fantastic work! 🙌🌟
+1. Select `original_hand_written_text.tif` from the current folder. The file picker passes only the filename to `imread`.
+2. Enter `0.3 0.2 0.1` for the original grayscale example and run the conversion.
+3. Try a threshold of `100`. Compare the binary result with the saved image above.
 
-## Contact details
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=social&logo=github&logoColor=000000&labelColor=EA0A0A&color=EA0E0E)](https://github.com/charudatta10)
-[![Gmail](https://img.shields.io/badge/Gmail-100000?style=social&logo=Gmail&logoColor=F70B07&labelColor=151515&color=black)](mailto:152109007c@gmail.com)
+## Where the archived workflow stops
 
-## License
-[MIT License](License)
+The [GUI](src/simplegui_neww.m) calls `i_segrecn`, while the supplied segmentation function is [i_segkar](src/i_segkar.m). Their compatibility needs checking. The recognition callback also loads `final_wght` and `final_desire` for the [perceptron](src/it_perceptron.m). Those files are absent from this checkout. Full recognition and the UTF-8 output file `new_file.txt` therefore require additional project files.
+
+## Related research
+
+[Implementation of FPGA Based Pre-Processing Algorithms for Devnagri Script Recognition System](https://orcid.org/0000-0003-0055-4997/163576194) · IEEE ISVLSI. The paper covers hardware preprocessing. This repository contains the MATLAB workflow and a [Verilog adder](src/adder.v).
+
+## Contributors
+
+Charudatta Korde, Amey Naik, Karan Rane and Vibhav Khedekar
+
+[Contribution guidelines](Contribute) · [Contact](mailto:152109007c@gmail.com) · [MIT License](License)
 
 Copyright © 2024 charudatta10
-
-

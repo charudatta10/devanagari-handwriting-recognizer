@@ -1,6 +1,9 @@
 function test_pipeline
 rng(42);
 output = [tempname '.txt'];
+pixels = imread('digits.png');
+fprintf('Digits %s range %g to %g\n',class(pixels),min(pixels(:)),max(pixels(:)));
+assert(isequal(itresh(logical([0 1]),127),[1 0]));
 text = read_page('digits.png',output);
 expected = '०१२३४५६७८९';
 assert(strcmp(text,expected),text);
